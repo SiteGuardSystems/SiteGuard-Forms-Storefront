@@ -194,7 +194,7 @@ describe("WP-S10: founding and app subscriptions through P2's routes", () => {
       assert.equal(p.success_url, `${SYSTEMS}/founding/success/?session_id={CHECKOUT_SESSION_ID}`);
       assert.equal(p.cancel_url, `${SYSTEMS}/founding/cancelled/?session_id={CHECKOUT_SESSION_ID}`);
       const s = [...stripe.sessions.values()][0];
-      const w = await webhook(completed(s, { amount_total: 1021020, amount_subtotal: 928200, total_details: { amount_tax: 92820 } }));
+      const w = await webhook(completed(s, { amount_total: 785400, amount_subtotal: 714000, total_details: { amount_tax: 71400 } }));
       assert.equal(w.status, 200);
       assert.equal((await w.json()).founding_sale_id, "FND-0001");
       const ledger = JSON.parse(await readFile(path.join(dir, "var/founding/ledger.json"), "utf8"));
@@ -234,7 +234,7 @@ describe("WP-S10: founding and app subscriptions through P2's routes", () => {
   test("decision #90: a Stripe price whose recorded amount isn't the price list's is never sold (re-run sync-app-stripe)", async () => {
     await withEngine(async ({ post, stripe, dir }) => {
       const stale = structuredClone(MAP);
-      stale.byProductId["app:trade:domestic"].amounts_cents_ex_gst = { annual: 235200, monthly: 21168 }; // the old to-the-cent figure
+      stale.byProductId["app:trade:domestic"].amounts_cents_ex_gst = { annual: 193200, monthly: 21200 }; // monthly at the old Rev06 figure
       await writeFile(path.join(dir, "map.json"), JSON.stringify(stale));
       const body = { productId: "app:trade:domestic", trade: "CARP", acceptedTerms: true, termsVersion: SUB_TERMS, returnOrigin: SYSTEMS };
       assert.equal((await post("/api/subscribe", { ...body, cadence: "monthly" }, fromSystems)).status, 503);

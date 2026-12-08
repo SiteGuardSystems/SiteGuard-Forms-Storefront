@@ -1,113 +1,113 @@
 {
   "mode": "test",
-  "pricing_revision": "Rev06",
+  "pricing_revision": "Rev08",
   "byProductId": {
     "app:trade:domestic": {
       "stripe_product_id": "prod_VXw5czSusNz6DB",
       "name": "SiteGuard App Trade Package: Domestic",
       "prices": {
-        "annual": "price_1UWqDJ2C0416cqMpKsbrhOEr",
-        "six_monthly": "price_1UWqDJ2C0416cqMpUnt9KP8r",
-        "quarterly": "price_1UWqDJ2C0416cqMpJw0ZGfkS",
-        "monthly": "price_1UWqDK2C0416cqMpjmbHGwJ3",
-        "founding": "price_1UWqDK2C0416cqMpkjfbaOUF"
+        "annual": "price_1UkFBq2C0416cqMpFLPuDiGJ",
+        "six_monthly": "price_1UkFBr2C0416cqMpDUqaj22v",
+        "quarterly": "price_1UkFBs2C0416cqMpdLHBQ9sD",
+        "monthly": "price_1UkFBs2C0416cqMpvqNkLHik",
+        "founding": "price_1UkFBt2C0416cqMp0q7M3kCL"
       },
       "amounts_cents_ex_gst": {
-        "annual": 235200,
-        "six_monthly": 121128,
-        "quarterly": 61740,
-        "monthly": 21168,
-        "founding": 199920
+        "annual": 193200,
+        "six_monthly": 101400,
+        "quarterly": 52200,
+        "monthly": 18500,
+        "founding": 164220
       }
     },
     "app:trade:light-commercial": {
       "stripe_product_id": "prod_VXw5O7vYXmaXBn",
       "name": "SiteGuard App Trade Package: Light Commercial",
       "prices": {
-        "annual": "price_1UWqDM2C0416cqMppkYPL2FB",
-        "six_monthly": "price_1UWqDM2C0416cqMpLe76NsOJ",
-        "quarterly": "price_1UWqDN2C0416cqMpsYWl23ia",
-        "monthly": "price_1UWqDN2C0416cqMpJEriPkCe",
-        "founding": "price_1UWqDO2C0416cqMpeGvbgIFh"
+        "annual": "price_1UkFBu2C0416cqMpBQdouSrM",
+        "six_monthly": "price_1UkFBv2C0416cqMpkIXAHUas",
+        "quarterly": "price_1UkFBw2C0416cqMphxG98y9q",
+        "monthly": "price_1UkFBx2C0416cqMpiKdDaGwv",
+        "founding": "price_1UkFBx2C0416cqMpYlKwm9H5"
       },
       "amounts_cents_ex_gst": {
-        "annual": 325200,
-        "six_monthly": 167478,
-        "quarterly": 85365,
-        "monthly": 29268,
-        "founding": 276420
+        "annual": 283200,
+        "six_monthly": 148800,
+        "quarterly": 76500,
+        "monthly": 27100,
+        "founding": 240720
       }
     },
     "app:trade:heavy-commercial": {
       "stripe_product_id": "prod_VXw5gBExREMQva",
       "name": "SiteGuard App Trade Package: Heavy Commercial",
       "prices": {
-        "annual": "price_1UWqDP2C0416cqMpBq7Hag5J",
-        "six_monthly": "price_1UWqDQ2C0416cqMpzoBbMORq",
-        "quarterly": "price_1UWqDQ2C0416cqMpRQ1AFqBl",
-        "monthly": "price_1UWqDR2C0416cqMpC3fAJqtQ",
-        "founding": "price_1UWqDR2C0416cqMpFBUNdlYV"
+        "annual": "price_1UkFBy2C0416cqMpI1jDh8Tg",
+        "six_monthly": "price_1UkFBz2C0416cqMpOTyntpRE",
+        "quarterly": "price_1UkFC02C0416cqMpJC5hhEBs",
+        "monthly": "price_1UkFC12C0416cqMpw4mYVMlP",
+        "founding": "price_1UkFC12C0416cqMpuo4FvFCm"
       },
       "amounts_cents_ex_gst": {
-        "annual": 595200,
-        "six_monthly": 306528,
-        "quarterly": 156240,
-        "monthly": 53568,
-        "founding": 505920
+        "annual": 547200,
+        "six_monthly": 287400,
+        "quarterly": 147600,
+        "monthly": 52400,
+        "founding": 465120
       }
     },
     "app:builder:domestic": {
       "stripe_product_id": "prod_VXw5ia930K2FVk",
       "name": "SiteGuard App Builder Bundle: Domestic",
       "prices": {
-        "annual": "price_1UWqDS2C0416cqMpwdxLfe5w",
-        "six_monthly": "price_1UWqDT2C0416cqMpP0cV0URd",
-        "quarterly": "price_1UWqDT2C0416cqMplAwUwMul",
-        "monthly": "price_1UWqDU2C0416cqMpo2Ry4TOz",
-        "founding": "price_1UWqDU2C0416cqMpGlXtruv1"
+        "annual": "price_1UkFC22C0416cqMpy5PR651u",
+        "six_monthly": "price_1UkFC32C0416cqMpr7WsGwbh",
+        "quarterly": "price_1UkFC42C0416cqMpWPsIfaV4",
+        "monthly": "price_1UkFC52C0416cqMpxAj1o3VX",
+        "founding": "price_1UkFC52C0416cqMpWFVqis4z"
       },
       "amounts_cents_ex_gst": {
-        "annual": 1092000,
-        "six_monthly": 562380,
-        "quarterly": 286650,
-        "monthly": 98280,
-        "founding": 928200
+        "annual": 840000,
+        "six_monthly": 441000,
+        "quarterly": 226800,
+        "monthly": 80500,
+        "founding": 714000
       }
     },
     "app:builder:light-commercial": {
       "stripe_product_id": "prod_VXw5h1pAJt8h2n",
       "name": "SiteGuard App Builder Bundle: Light Commercial",
       "prices": {
-        "annual": "price_1UWqDV2C0416cqMpe0HMlD21",
-        "six_monthly": "price_1UWqDW2C0416cqMpmtcUkSxp",
-        "quarterly": "price_1UWqDW2C0416cqMpy3RxvMcS",
-        "monthly": "price_1UWqDX2C0416cqMpAoXICbCj",
-        "founding": "price_1UWqDX2C0416cqMpYHEGzcrk"
+        "annual": "price_1UkFC62C0416cqMpwnnnAE4N",
+        "six_monthly": "price_1UkFC72C0416cqMp5ImShcBI",
+        "quarterly": "price_1UkFC82C0416cqMpHWYBdvph",
+        "monthly": "price_1UkFC92C0416cqMpdIont5dS",
+        "founding": "price_1UkFC92C0416cqMpWedcvyeW"
       },
       "amounts_cents_ex_gst": {
-        "annual": 1534800,
-        "six_monthly": 790422,
-        "quarterly": 402885,
-        "monthly": 138132,
-        "founding": 1304580
+        "annual": 1386000,
+        "six_monthly": 727800,
+        "quarterly": 374100,
+        "monthly": 132800,
+        "founding": 1178100
       }
     },
     "app:builder:heavy-commercial": {
       "stripe_product_id": "prod_VXw5nwWqi8EvaV",
       "name": "SiteGuard App Builder Bundle: Heavy Commercial",
       "prices": {
-        "annual": "price_1UWqDY2C0416cqMpLFuvM46o",
-        "six_monthly": "price_1UWqDY2C0416cqMpKDgNKyom",
-        "quarterly": "price_1UWqDZ2C0416cqMpU5yJiO44",
-        "monthly": "price_1UWqDZ2C0416cqMpl8lixOjN",
-        "founding": "price_1UWqDa2C0416cqMpBnhYzISX"
+        "annual": "price_1UkFCA2C0416cqMp4anxN7gQ",
+        "six_monthly": "price_1UkFCB2C0416cqMpGedBR7Id",
+        "quarterly": "price_1UkFCC2C0416cqMpcszq58OX",
+        "monthly": "price_1UkFCD2C0416cqMphLnnXMQo",
+        "founding": "price_1UkFCD2C0416cqMp1EI21oeO"
       },
       "amounts_cents_ex_gst": {
-        "annual": 2108400,
-        "six_monthly": 1085826,
-        "quarterly": 553455,
-        "monthly": 189756,
-        "founding": 1792140
+        "annual": 1902000,
+        "six_monthly": 998400,
+        "quarterly": 513600,
+        "monthly": 182300,
+        "founding": 1616700
       }
     },
     "app:audit:seat": {
@@ -115,16 +115,16 @@
       "name": "SiteGuard Audit seat",
       "prices": {
         "annual": "price_1UWqDb2C0416cqMpshiJtQaJ",
-        "six_monthly": "price_1UWqDb2C0416cqMpZvIZzJrZ",
-        "quarterly": "price_1UWqDc2C0416cqMpXdyxmYNN",
-        "monthly": "price_1UWqDc2C0416cqMpotqu3ykA",
+        "six_monthly": "price_1UkFCF2C0416cqMpnGjo4LZG",
+        "quarterly": "price_1UkFCF2C0416cqMpwI6QODeN",
+        "monthly": "price_1UkFCG2C0416cqMp2XMmAVq7",
         "founding": "price_1UWqDd2C0416cqMpWBcdgBSg"
       },
       "amounts_cents_ex_gst": {
         "annual": 90000,
-        "six_monthly": 46350,
-        "quarterly": 23625,
-        "monthly": 8100,
+        "six_monthly": 47400,
+        "quarterly": 24300,
+        "monthly": 8600,
         "founding": 76500
       }
     }
@@ -304,6 +304,271 @@
       "app_product_id": "app:audit:seat",
       "cadence": "founding",
       "unit_amount": 76500
+    },
+    "price_1UkF5h2C0416cqMpEcZBLxoG": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "six_monthly",
+      "unit_amount": 121200
+    },
+    "price_1UkF5i2C0416cqMpmWztSUuK": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "quarterly",
+      "unit_amount": 61800
+    },
+    "price_1UkF5i2C0416cqMpHBxt3EvZ": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "monthly",
+      "unit_amount": 21200
+    },
+    "price_1UkF5k2C0416cqMpFRNjud4T": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 167400
+    },
+    "price_1UkF5l2C0416cqMp6ITTNq2N": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 85500
+    },
+    "price_1UkF5l2C0416cqMpm2NxBGh6": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "monthly",
+      "unit_amount": 29300
+    },
+    "price_1UkF5n2C0416cqMpDDHxM7fm": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 306600
+    },
+    "price_1UkF5n2C0416cqMpw2PWxKcV": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 156300
+    },
+    "price_1UkF5o2C0416cqMp5ad6O9jf": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "monthly",
+      "unit_amount": 53600
+    },
+    "price_1UkF5q2C0416cqMpG35p5MX8": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "six_monthly",
+      "unit_amount": 562200
+    },
+    "price_1UkF5q2C0416cqMpbgFZJOLo": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "quarterly",
+      "unit_amount": 286800
+    },
+    "price_1UkF5r2C0416cqMpnGWC2SJq": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "monthly",
+      "unit_amount": 98300
+    },
+    "price_1UkF5t2C0416cqMpd1bKJY0Z": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 790200
+    },
+    "price_1UkF5t2C0416cqMpmPfhgfal": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 402900
+    },
+    "price_1UkF5u2C0416cqMprJUgteET": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "monthly",
+      "unit_amount": 138100
+    },
+    "price_1UkF5v2C0416cqMplH6FhpA5": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 1086000
+    },
+    "price_1UkF5w2C0416cqMp38RhV2Eh": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 553500
+    },
+    "price_1UkF5x2C0416cqMpyhlH2mqS": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "monthly",
+      "unit_amount": 189800
+    },
+    "price_1UkF5y2C0416cqMpE4fIlD3a": {
+      "app_product_id": "app:audit:seat",
+      "cadence": "six_monthly",
+      "unit_amount": 46200
+    },
+    "price_1UkF5z2C0416cqMpfCbXIcIz": {
+      "app_product_id": "app:audit:seat",
+      "cadence": "quarterly",
+      "unit_amount": 23700
+    },
+    "price_1UkFBq2C0416cqMpFLPuDiGJ": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "annual",
+      "unit_amount": 193200
+    },
+    "price_1UkFBr2C0416cqMpDUqaj22v": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "six_monthly",
+      "unit_amount": 101400
+    },
+    "price_1UkFBs2C0416cqMpdLHBQ9sD": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "quarterly",
+      "unit_amount": 52200
+    },
+    "price_1UkFBs2C0416cqMpvqNkLHik": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "monthly",
+      "unit_amount": 18500
+    },
+    "price_1UkFBt2C0416cqMp0q7M3kCL": {
+      "app_product_id": "app:trade:domestic",
+      "cadence": "founding",
+      "unit_amount": 164220
+    },
+    "price_1UkFBu2C0416cqMpBQdouSrM": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "annual",
+      "unit_amount": 283200
+    },
+    "price_1UkFBv2C0416cqMpkIXAHUas": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 148800
+    },
+    "price_1UkFBw2C0416cqMphxG98y9q": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 76500
+    },
+    "price_1UkFBx2C0416cqMpiKdDaGwv": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "monthly",
+      "unit_amount": 27100
+    },
+    "price_1UkFBx2C0416cqMpYlKwm9H5": {
+      "app_product_id": "app:trade:light-commercial",
+      "cadence": "founding",
+      "unit_amount": 240720
+    },
+    "price_1UkFBy2C0416cqMpI1jDh8Tg": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "annual",
+      "unit_amount": 547200
+    },
+    "price_1UkFBz2C0416cqMpOTyntpRE": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 287400
+    },
+    "price_1UkFC02C0416cqMpJC5hhEBs": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 147600
+    },
+    "price_1UkFC12C0416cqMpw4mYVMlP": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "monthly",
+      "unit_amount": 52400
+    },
+    "price_1UkFC12C0416cqMpuo4FvFCm": {
+      "app_product_id": "app:trade:heavy-commercial",
+      "cadence": "founding",
+      "unit_amount": 465120
+    },
+    "price_1UkFC22C0416cqMpy5PR651u": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "annual",
+      "unit_amount": 840000
+    },
+    "price_1UkFC32C0416cqMpr7WsGwbh": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "six_monthly",
+      "unit_amount": 441000
+    },
+    "price_1UkFC42C0416cqMpWPsIfaV4": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "quarterly",
+      "unit_amount": 226800
+    },
+    "price_1UkFC52C0416cqMpxAj1o3VX": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "monthly",
+      "unit_amount": 80500
+    },
+    "price_1UkFC52C0416cqMpWFVqis4z": {
+      "app_product_id": "app:builder:domestic",
+      "cadence": "founding",
+      "unit_amount": 714000
+    },
+    "price_1UkFC62C0416cqMpwnnnAE4N": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "annual",
+      "unit_amount": 1386000
+    },
+    "price_1UkFC72C0416cqMp5ImShcBI": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 727800
+    },
+    "price_1UkFC82C0416cqMpHWYBdvph": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 374100
+    },
+    "price_1UkFC92C0416cqMpdIont5dS": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "monthly",
+      "unit_amount": 132800
+    },
+    "price_1UkFC92C0416cqMpWedcvyeW": {
+      "app_product_id": "app:builder:light-commercial",
+      "cadence": "founding",
+      "unit_amount": 1178100
+    },
+    "price_1UkFCA2C0416cqMp4anxN7gQ": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "annual",
+      "unit_amount": 1902000
+    },
+    "price_1UkFCB2C0416cqMpGedBR7Id": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "six_monthly",
+      "unit_amount": 998400
+    },
+    "price_1UkFCC2C0416cqMpcszq58OX": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "quarterly",
+      "unit_amount": 513600
+    },
+    "price_1UkFCD2C0416cqMphLnnXMQo": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "monthly",
+      "unit_amount": 182300
+    },
+    "price_1UkFCD2C0416cqMp1EI21oeO": {
+      "app_product_id": "app:builder:heavy-commercial",
+      "cadence": "founding",
+      "unit_amount": 1616700
+    },
+    "price_1UkFCF2C0416cqMpnGjo4LZG": {
+      "app_product_id": "app:audit:seat",
+      "cadence": "six_monthly",
+      "unit_amount": 47400
+    },
+    "price_1UkFCF2C0416cqMpwI6QODeN": {
+      "app_product_id": "app:audit:seat",
+      "cadence": "quarterly",
+      "unit_amount": 24300
+    },
+    "price_1UkFCG2C0416cqMp2XMmAVq7": {
+      "app_product_id": "app:audit:seat",
+      "cadence": "monthly",
+      "unit_amount": 8600
     }
   }
 }

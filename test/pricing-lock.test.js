@@ -101,11 +101,11 @@ describe("app billing sells at the view's figures, never its own", () => {
       if (want) assert.match(c.label, new RegExp(`\\+${Math.round(want * 100)}%`), name);
     }
   });
-  test("whole-dollar loaded prices (the workbook's), not cents (e.g. A$212, not A$211.68)", () => {
+  test("whole-dollar loaded prices (the workbook's), not cents (e.g. A$185, not A$185.15)", () => {
     const dom = cfg.products.find((p) => p.id === "app:trade:domestic");
-    assert.equal(dom.prices_cents.monthly, 21200);
+    assert.equal(dom.prices_cents.monthly, 18500);
     const blc = cfg.products.find((p) => p.id === "app:builder:light-commercial");
-    assert.deepEqual(blc.loaded_per_month_aud, { annual: 1279, six_monthly: 1317, quarterly: 1343, monthly: 1381 });
+    assert.deepEqual(blc.loaded_per_month_aud, { annual: 1155, six_monthly: 1213, quarterly: 1247, monthly: 1328 });
   });
   test("app-billing.json carries no price, loading or founding discount", () => {
     const raw = JSON.parse(readFileSync(path.join(ROOT, "data/app-billing.json"), "utf8"));
@@ -128,7 +128,7 @@ describe("app billing sells at the view's figures, never its own", () => {
       assert.ok(Number.isInteger(p.unit_amount));
     }
     const monthly = list.find((p) => p.app_product_id === "app:trade:domestic" && p.cadence === "monthly");
-    assert.deepEqual(monthly, { app_product_id: "app:trade:domestic", cadence: "monthly", currency: "aud", tax_behavior: "exclusive", unit_amount: 21200, recurring: { interval: "month", interval_count: 1 } });
+    assert.deepEqual(monthly, { app_product_id: "app:trade:domestic", cadence: "monthly", currency: "aud", tax_behavior: "exclusive", unit_amount: 18500, recurring: { interval: "month", interval_count: 1 } });
   });
 });
 
