@@ -22,7 +22,8 @@ import { esc } from "./md.mjs";
 export const PROVIDERS = ["youtube", "file"];
 export const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 const LOCAL_RE = (ext) => new RegExp(`^/assets/video/[a-z0-9][a-z0-9._-]*\\.(${ext})$`);
-const POSTER_RE = LOCAL_RE("jpg|jpeg|png|webp");
+// Posters: /assets/video/ or, for SiteGuard Education thumbnails, /assets/video/thumbs/.
+const POSTER_RE = /^\/assets\/video\/(?:thumbs\/)?[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp)$/;
 const MP4_RE = LOCAL_RE("mp4");
 const VTT_RE = LOCAL_RE("vtt");
 const CHANNEL_RE = /^https:\/\/(www\.)?youtube\.com\/(channel\/UC[A-Za-z0-9_-]{22}|@[A-Za-z0-9._-]{3,30})\/?$/;
@@ -68,19 +69,22 @@ export function normalizeVideo(v) {
 }
 
 /** Problems with one video entry (empty list when it's complete). Used for
- *  data/intro-video.json and each video in data/education.json. */
-export function checkVideo(v) {
+ *  data/intro-video.json and each video in data/education.json. With
+ *  { waiting: true } (an Education video not yet on YouTube: no youtube_url
+ *  and no file) the provider and upload_date aren't required yet; everything
+ *  that is filled in is still checked. */
+export function checkVideo(v, { waiting = false } = {}) {
   const problems = [];
   const p = (m) => problems.push(m);
-  if (!PROVIDERS.includes(v.provider)) p(`provider must be ${PROVIDERS.join(" or ")} (or empty for no video)`);
+  if (!waiting && !PROVIDERS.includes(v.provider)) p(`provider must be ${PROVIDERS.join(" or ")} (or empty for no video)`);
   if (v.provider === "youtube" && !v.youtube_url && !YT_ID_RE.test(v.youtube_id ?? "")) p("youtube_id must be the 11-character ID from the YouTube link (youtube.com/watch?v=ID)");
   if (v.provider === "file" && !MP4_RE.test(v.file ?? "")) p("file must be an .mp4 in /assets/video/");
   if (v.provider === "file" && !v.poster) p("poster is required for a file video");
-  if (v.poster && !POSTER_RE.test(v.poster)) p("poster must be an image in /assets/video/ (jpg, png or webp)");
+  if (v.poster && !POSTER_RE.test(v.poster)) p("poster must be an image in /assets/video/ or /assets/video/thumbs/ (jpg, png or webp)");
   if (v.captions && !VTT_RE.test(v.captions)) p("captions must be a .vtt file in /assets/video/");
   if (!v.title || typeof v.title !== "string" || v.title.length > 90) p("title is required (up to 90 characters)");
   if (!v.description || typeof v.description !== "string" || v.description.length > 300) p("description is required (up to 300 characters)");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.upload_date ?? "")) p("upload_date (YYYY-MM-DD, the day the video was published) is required");
+  if ((!waiting || v.upload_date) && !/^\d{4}-\d{2}-\d{2}$/.test(v.upload_date ?? "")) p("upload_date (YYYY-MM-DD, the day the video was published) is required");
   if (v.duration && !DURATION_RE.test(v.duration)) p('duration must be ISO 8601, e.g. "PT1M45S"');
   if (v.youtube_url && !youtubeId(v.youtube_url)) p("youtube_url isn't a YouTube video link (paste the link from the video's Share button)");
   if (v.download_url && !/^(https:\/\/[^\s"<>]+|\/assets\/video\/[a-z0-9][a-z0-9._-]*\.mp4)$/.test(v.download_url)) p("download_url must be an https:// address or an .mp4 in /assets/video/");

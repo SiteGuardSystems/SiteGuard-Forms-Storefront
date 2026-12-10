@@ -1,50 +1,1048 @@
 {
-  "note": "SiteGuard Education videos (scripts/lib/education.mjs), shown on /education/ and /education/<slug>/ on both sites; keep this file identical in both repos. Each series (group) always has its tab and page. To add a video, add an entry to the series' \"videos\" list: {\"youtube_url\": \"<the link from the video's Share button>\", \"title\": \"...\", \"description\": \"one or two sentences\", \"upload_date\": \"YYYY-MM-DD\"}. Optional: \"duration\" (e.g. \"PT4M30S\"), \"poster\" (/assets/video/...jpg; YouTube's thumbnail is used without one), \"download_url\" (an https link or an .mp4 in /assets/video/) to show a Download button. Videos not yet on YouTube can use \"provider\": \"file\" with \"file\" and \"poster\" in /assets/video/ instead of youtube_url. Optional \"modules\": a list of module slugs (\"audit\", \"safety\", \"quality\", \"environmental\", \"management\") to show the video under \"Related videos\" on those module pages. Rebuild after a change; the storefront also needs a restart.",
+  "note": "SiteGuard Education videos (scripts/lib/education.mjs), shown on /education/ and /education/<slug>/ on both sites; keep this file identical in both repos. Each series (group) always has its tab and page, in this order. Every full-length video in the content register (SG-E-EDU-REG-001) has an entry, keyed by its \"code\"; Shorts and LinkedIn cuts never go here. An entry with no youtube_url (and no file) is waiting: it is checked but not shown, counted or put in the JSON-LD. To publish one, paste the link from the video's Share button into youtube_url and set upload_date (YYYY-MM-DD, the day it went up on YouTube). title and description (one or two sentences) are required; duration (e.g. \"PT4M30S\") is optional. poster is the video's thumbnail in /assets/video/thumbs/<code in lower case>.jpg (1280x720 JPEG); the build fails if the file is missing. Optional: \"download_url\" (an https link or an .mp4 in /assets/video/) to show a Download button; \"modules\": module slugs (\"forms\", \"audit\", \"safety\", \"quality\", \"environmental\", \"management\") to show the video under \"Related videos\" on those module pages. A video not on YouTube can use \"provider\": \"file\" with \"file\" and \"poster\" instead of youtube_url. Rebuild after a change; the storefront also needs a restart.",
   "channel_name": "SiteGuard Education",
   "channel_url": "https://www.youtube.com/channel/UCegFXOpYr0-gWG0t0H4as1Q",
   "groups": [
     {
       "title": "About SiteGuard",
+      "slug": "about",
       "intro": "Who we are and how SiteGuard Systems and SiteGuard FORMS work.",
       "videos": [
         {
+          "code": "SG-E-GEN-MKT-GEN-001",
           "provider": "file",
           "title": "SiteGuard Systems: HSEQ systems built by someone who's run sites",
           "description": "A 98-second introduction to SiteGuard Systems: HSEQ systems that fit your business, support at audit time, and documents your crews will use.",
+          "youtube_url": "",
           "upload_date": "2026-10-28",
           "duration": "PT1M38S",
           "file": "/assets/video/systems-intro.mp4",
-          "poster": "/assets/video/systems-intro.jpg"
+          "poster": "/assets/video/thumbs/sg-e-gen-mkt-gen-001.jpg"
         },
         {
+          "code": "SG-E-GEN-MKT-GEN-002",
           "provider": "file",
           "title": "SiteGuard FORMS: controlled HSEQ documents built by site people",
           "description": "A 95-second introduction to SiteGuard FORMS: controlled documents with your details filled in, reviewed and kept current.",
+          "youtube_url": "",
           "upload_date": "2026-10-28",
           "duration": "PT1M35S",
           "file": "/assets/video/forms-intro.mp4",
-          "poster": "/assets/video/forms-intro.jpg"
+          "poster": "/assets/video/thumbs/sg-e-gen-mkt-gen-002.jpg"
         }
-      ],
-      "slug": "about"
-    },
-    {
-      "title": "How-tos",
-      "intro": "Short walk-throughs of the documents and the systems behind them.",
-      "videos": [],
-      "slug": "how-tos"
-    },
-    {
-      "title": "Toolbox talks",
-      "intro": "Ready-to-run toolbox talks for site crews.",
-      "videos": [],
-      "slug": "toolbox-talks"
+      ]
     },
     {
       "title": "Inductions",
+      "slug": "inductions",
       "intro": "Site and workplace induction videos.",
-      "videos": [],
-      "slug": "inductions"
+      "videos": [
+        {
+          "code": "SG-E-SAF-IND-GEN-001",
+          "title": "Site Rules and Behaviour (induction module 001)",
+          "description": "Module 001 of the free SiteGuard Education Site Induction Series, covering site rules and behaviour on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT3M4S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-001.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-002",
+          "title": "Hazard Identification and Reporting (induction module 002)",
+          "description": "Module 002 of the free SiteGuard Education Site Induction Series, covering hazard identification and reporting on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT2M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-002.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-003",
+          "title": "Working at Heights (induction module 003)",
+          "description": "Module 003 of the free SiteGuard Education Site Induction Series, covering working at heights on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT3M19S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-003.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-004",
+          "title": "Manual Handling (induction module 004)",
+          "description": "Module 004 of the free SiteGuard Education Site Induction Series, covering manual handling on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT2M52S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-004.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-005",
+          "title": "Silica and Dust (induction module 005)",
+          "description": "Module 005 of the free SiteGuard Education Site Induction Series, covering silica and dust on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT2M53S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-005.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-006",
+          "title": "Mobile Plant and Traffic (induction module 006)",
+          "description": "Module 006 of the free SiteGuard Education Site Induction Series, covering mobile plant and traffic on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT3M3S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-006.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-007",
+          "title": "Electrical Safety (induction module 007)",
+          "description": "Module 007 of the free SiteGuard Education Site Induction Series, covering electrical safety on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT3M5S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-007.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-008",
+          "title": "Emergency Response and First Aid (induction module 008)",
+          "description": "Module 008 of the free SiteGuard Education Site Induction Series, covering emergency response and first aid on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT3M3S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-008.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-009",
+          "title": "PPE on Construction Sites (induction module 009)",
+          "description": "Module 009 of the free SiteGuard Education Site Induction Series, covering PPE on construction sites. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT2M50S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-009.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-IND-GEN-010",
+          "title": "SWMS and High Risk Work (induction module 010)",
+          "description": "Module 010 of the free SiteGuard Education Site Induction Series, covering SWMS and high risk work on a construction site. Use it to support, not replace, your site-specific induction.",
+          "youtube_url": "",
+          "duration": "PT3M22S",
+          "poster": "/assets/video/thumbs/sg-e-saf-ind-gen-010.jpg",
+          "modules": [
+            "safety"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Toolbox talks",
+      "slug": "toolbox-talks",
+      "intro": "Ready-to-run toolbox talks for site crews.",
+      "videos": [
+        {
+          "code": "SG-E-SAF-TBT-GEN-001",
+          "title": "Heat Stress",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers how to spot heat stress early, drink before you're thirsty, rest in the shade and look out for your mates on hot days.",
+          "youtube_url": "",
+          "duration": "PT1M53S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-001.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-002",
+          "title": "Housekeeping, Slips and Trips",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers keeping walkways clear, cleaning as you go, getting leads up off the floor and dealing with spills before someone goes down.",
+          "youtube_url": "",
+          "duration": "PT1M41S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-002.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-003",
+          "title": "Ladder Safety",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers choosing the right ladder, checking it, setting it up properly and keeping three points of contact.",
+          "youtube_url": "",
+          "duration": "PT1M54S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-003.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-004",
+          "title": "Hand and Power Tools",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers checking tools before use, keeping guards on, tagged and RCD-protected power, and using the right tool the right way.",
+          "youtube_url": "",
+          "duration": "PT2M3S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-004.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-005",
+          "title": "Back on the Tools After the Break",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers restarting safely after a long break: walking the site, re-checking gear, re-briefing the crew and easing back in.",
+          "youtube_url": "",
+          "duration": "PT2M4S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-005.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-006",
+          "title": "UV and Sun Protection",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers why UV damage adds up on outdoor work and how to cover up, use sunscreen and sunnies, and find shade.",
+          "youtube_url": "",
+          "duration": "PT1M57S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-006.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-007",
+          "title": "Hot Work on Fire Danger Days",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers checking the fire danger rating, no permit no spark, clearing and screening the area, and keeping a fire watch.",
+          "youtube_url": "",
+          "duration": "PT1M55S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-007.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-008",
+          "title": "Spiders, Insects and Bites",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers avoiding bites and stings on site, shaking out gloves and boots, basic first aid and knowing who carries an allergy plan.",
+          "youtube_url": "",
+          "duration": "PT2M2S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-008.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-009",
+          "title": "Summer Storms and Securing Materials",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers watching the forecast, tying down or putting away loose materials, getting down early in high wind and checking the site after a storm.",
+          "youtube_url": "",
+          "duration": "PT2M4S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-009.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-010",
+          "title": "Fatigue and Long Days",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers how fatigue affects your work, getting enough sleep, taking breaks, watching the hours and not driving home wrecked.",
+          "youtube_url": "",
+          "duration": "PT2M3S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-010.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-011",
+          "title": "Edge Protection and Penetrations",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers keeping every edge protected and every hole covered, fixed and marked, and never removing protection yourself.",
+          "youtube_url": "",
+          "duration": "PT1M52S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-011.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-012",
+          "title": "Scaffold Tags and Inspections",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers checking for a current scaffold tag before you climb, never altering a scaffold yourself, not overloading it and reporting damage.",
+          "youtube_url": "",
+          "duration": "PT1M56S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-012.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-013",
+          "title": "Mobile Plant and Exclusion Zones",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers respecting exclusion zones, making eye contact with the operator, knowing the blind spots and using walkways and spotters.",
+          "youtube_url": "",
+          "duration": "PT1M49S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-013.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-014",
+          "title": "Silica Dust from Concrete, Brick and Tile",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers controlling silica dust when cutting concrete, brick and tile: never dry cut, extract at the source, wear a fit-checked respirator and clean up wet.",
+          "youtube_url": "",
+          "duration": "PT1M54S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-014.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-015",
+          "title": "Respirators: Fit and Fit Checks",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers choosing the right respirator, getting fit tested, doing a fit check every time and being clean shaven where it seals.",
+          "youtube_url": "",
+          "duration": "PT2M8S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-015.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-016",
+          "title": "Asbestos: If You Find It, Stop",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers what to do if you suspect asbestos: check the register, stop work, keep people out and report it straight away.",
+          "youtube_url": "",
+          "duration": "PT1M53S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-016.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-017",
+          "title": "Manual Handling",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers planning the lift, using mechanical aids, getting a hand, keeping loads close without twisting and mixing up repetitive work.",
+          "youtube_url": "",
+          "duration": "PT2M2S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-017.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-018",
+          "title": "Low Light and Visibility",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers working safely when the days get shorter: lighting access ways and tasks, wearing reflective hi-vis and keeping people visible.",
+          "youtube_url": "",
+          "duration": "PT2M1S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-018.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-019",
+          "title": "Excavations and Trenches",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers never entering an unsupported trench, keeping spoil and plant back from the edge, barricading and inspecting every shift.",
+          "youtube_url": "",
+          "duration": "PT1M53S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-019.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-020",
+          "title": "Locate Before You Dig",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers finding underground services before you dig: locating, keeping the marks, potholing to prove it and what to do if you strike something.",
+          "youtube_url": "",
+          "duration": "PT2M8S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-020.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-021",
+          "title": "Noise and Hearing Protection",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers spotting when it's too loud, choosing quieter gear and methods first, and wearing and fitting hearing protection the whole time.",
+          "youtube_url": "",
+          "duration": "PT1M49S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-021.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-022",
+          "title": "Hazardous Chemicals and SDS",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers reading the label and safety data sheet first, wearing the PPE it lists, ventilation, labelling and storage, and first aid.",
+          "youtube_url": "",
+          "duration": "PT2M10S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-022.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-023",
+          "title": "Spills and Environmental Controls",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers preventing spills, knowing where the spill kit is, containing and reporting spills, and keeping washout out of the drains.",
+          "youtube_url": "",
+          "duration": "PT2M5S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-023.jpg",
+          "modules": [
+            "environmental"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-024",
+          "title": "Working Alone",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers deciding whether a job should be done alone, making sure someone knows where you are, checking in on time and working comms.",
+          "youtube_url": "",
+          "duration": "PT1M58S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-024.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-025",
+          "title": "Lockout and Isolation",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers isolating every energy source, your lock and your key, testing before you touch, and never removing someone else's lock.",
+          "youtube_url": "",
+          "duration": "PT1M56S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-025.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-026",
+          "title": "Cranes and Suspended Loads",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers never standing under a suspended load, respecting the lift zone and having one person direct the lift.",
+          "youtube_url": "",
+          "duration": "PT1M58S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-026.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-027",
+          "title": "Wet Weather Slips and Access",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers slowing down on wet surfaces, good boot tread, keeping access clear and drained, and rethinking work at height in the wet.",
+          "youtube_url": "",
+          "duration": "PT1M50S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-027.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-028",
+          "title": "Electrical Safety in the Wet",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers keeping leads off the ground and out of water, RCD on every job, in-date tags, taking damaged gear out of service and keeping connections dry.",
+          "youtube_url": "",
+          "duration": "PT2M4S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-028.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-029",
+          "title": "Cold Mornings: Frost and Ice",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers checking for frost and ice on decks, ladders and steel, clearing it or keeping off it, three points of contact and warming up before you lift.",
+          "youtube_url": "",
+          "duration": "PT1M47S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-029.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-030",
+          "title": "Mud, Drainage and Sediment Control",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers keeping sediment controls in place, checking them after rain, one way in and out, keeping water moving and watching for soft ground.",
+          "youtube_url": "",
+          "duration": "PT1M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-030.jpg",
+          "modules": [
+            "environmental"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-031",
+          "title": "Confined Spaces",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers knowing what counts as a confined space, no permit no entry, testing the air, a standby person outside and a rescue plan.",
+          "youtube_url": "",
+          "duration": "PT1M52S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-031.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-032",
+          "title": "Falling Objects and Exclusion Zones",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers tethering tools, keeping toe boards on, tidying at the edge and setting up an exclusion zone below.",
+          "youtube_url": "",
+          "duration": "PT1M52S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-032.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-033",
+          "title": "Gas Heaters and Fumes Indoors",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers the carbon monoxide risk from heaters, generators and engines indoors, and keeping the air moving.",
+          "youtube_url": "",
+          "duration": "PT1M57S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-033.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-034",
+          "title": "Concrete Pours and Formwork",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers checking formwork before the pour, keeping clear underneath and around the pump, covering up and washing wet concrete off fast.",
+          "youtube_url": "",
+          "duration": "PT1M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-034.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-035",
+          "title": "Elevated Work Platforms",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers being trained for the EWP, pre-start checks, firm ground and overhead hazards, feet on the floor and a ground person ready.",
+          "youtube_url": "",
+          "duration": "PT1M49S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-035.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-036",
+          "title": "Traffic Management and Pedestrians",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers staying in the walkway, making eye contact, keeping clear of reversing vehicles, deliveries to plan and being seen.",
+          "youtube_url": "",
+          "duration": "PT1M45S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-036.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-037",
+          "title": "Eye Protection",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers putting eye protection on before the tool goes on, matching it to the job, looking after your gear and flushing, not rubbing.",
+          "youtube_url": "",
+          "duration": "PT1M54S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-037.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-038",
+          "title": "Fitness for Work: Drugs, Alcohol and Medication",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers turning up right to work, knowing how your medication affects you, saying so if you're not right and getting help early.",
+          "youtube_url": "",
+          "duration": "PT1M53S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-038.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-039",
+          "title": "Reporting Hazards and Near Misses",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers seeing it and reporting it, why near misses count, making it safe first, no blame for speaking up and closing the loop.",
+          "youtube_url": "",
+          "duration": "PT1M48S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-039.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-040",
+          "title": "Hayfever and Thunderstorm Asthma",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers knowing your risk, carrying your medication, watching the forecast and acting fast in a thunderstorm asthma event.",
+          "youtube_url": "",
+          "duration": "PT1M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-040.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-041",
+          "title": "Checking In on Your Mates",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers noticing when a mate isn't themselves, asking and asking again, listening and pointing them to help.",
+          "youtube_url": "",
+          "duration": "PT1M50S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-041.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-042",
+          "title": "Spring Winds and Sheet Materials",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers checking the wind, two people for big sheets, securing stacks and taking extra care at height in gusty conditions.",
+          "youtube_url": "",
+          "duration": "PT1M44S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-042.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-043",
+          "title": "Snakes on Site",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers what to do if you see a snake: leave it alone, clear the area and call it in, keep the site tidy and know snakebite first aid.",
+          "youtube_url": "",
+          "duration": "PT1M54S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-043.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-044",
+          "title": "Roof Work and Fragile Surfaces",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers treating roof sheets and skylights as fragile, protecting openings and edges, staying on the walkway and coming down when conditions change.",
+          "youtube_url": "",
+          "duration": "PT1M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-044.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-045",
+          "title": "Daylight Saving and Fatigue",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers managing fatigue in the week the clocks change: sleep, warning signs, swapping high-risk tasks, breaks and getting home safe.",
+          "youtube_url": "",
+          "duration": "PT2M21S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-045.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-046",
+          "title": "Pressure and Bullying at Work",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers psychosocial hazards on site: calling bullying and harassment what they are, planning for pressure, reporting, backing your mates and using support.",
+          "youtube_url": "",
+          "duration": "PT2M24S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-046.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-047",
+          "title": "Hot Work Before Fire Season",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers permit first, checking conditions, clearing and screening the area, an extinguisher in reach and a fire watch that stays on.",
+          "youtube_url": "",
+          "duration": "PT2M22S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-047.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-048",
+          "title": "Gas Cylinders: Storage and Handling",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers keeping cylinders upright and secured, caps on and valves closed, away from heat, moving them properly and checking for leaks.",
+          "youtube_url": "",
+          "duration": "PT2M16S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-048.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-049",
+          "title": "First Aid Kits and First Aiders",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers knowing where the first aid kit is and who your first aiders are, calling 000 when it's serious, keeping kits stocked and reporting every injury.",
+          "youtube_url": "",
+          "duration": "PT2M12S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-049.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-050",
+          "title": "Emergency Plans and Muster Points",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers knowing the alarm, two ways out and the muster point, signing in and out, and never going back in.",
+          "youtube_url": "",
+          "duration": "PT2M13S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-050.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-051",
+          "title": "Getting Ready for Summer Heat",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers getting the site ready for hot weather: shade, water within reach, a hot-day plan, acclimatising and knowing the signs of heat illness.",
+          "youtube_url": "",
+          "duration": "PT2M23S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-051.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-052",
+          "title": "The Christmas Rush",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers staying safe in the busy weeks before shutdown: planning the finish, no skipped controls, watching fatigue and shutting the site down properly.",
+          "youtube_url": "",
+          "duration": "PT2M14S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-052.jpg",
+          "modules": [
+            "safety"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Features",
+      "slug": "features",
+      "intro": "Longer videos on the issues that matter on site.",
+      "videos": [
+        {
+          "code": "SG-E-SAF-FEA-GEN-001",
+          "title": "Kicked Off Site on Day One: 7 Things to Avoid",
+          "description": "A plain-English explainer for Australian building sites. It covers the seven things most likely to get you sent home on your first day, from skipping the induction to touching barricades and lockouts.",
+          "youtube_url": "",
+          "duration": "PT3M5S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-001.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-002",
+          "title": "She'll Be Right: The 5 Most Dangerous Excuses on Site",
+          "description": "A plain-English explainer for Australian building sites. It covers the five excuses behind a lot of site injuries, and why short jobs, experience and being behind schedule never justify skipping a control.",
+          "youtube_url": "",
+          "duration": "PT2M27S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-002.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-003",
+          "title": "Engineered Stone Ban: What It Means for You",
+          "description": "A plain-English explainer for Australian building sites. It covers why engineered stone was banned for new work in Australia, what still needs strict controls, and how to manage silica in everyday materials.",
+          "youtube_url": "",
+          "duration": "PT2M57S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-003.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-004",
+          "title": "SWMS vs JSEA vs Permit: What's the Difference?",
+          "description": "A plain-English explainer for Australian building sites. It covers the difference between a SWMS, a JSEA and a permit to work, what each one does and why you often need all three.",
+          "youtube_url": "",
+          "duration": "PT3M7S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-004.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-005",
+          "title": "After a Site Incident: What Actually Happens",
+          "description": "A plain-English explainer for Australian building sites. It covers what happens in the minutes and days after a site incident: making safe, reporting, leaving the scene alone, the investigation and closing it out.",
+          "youtube_url": "",
+          "duration": "PT2M57S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-005.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-006",
+          "title": "You Can Stop Unsafe Work: Your Rights on Site",
+          "description": "A plain-English explainer for Australian building sites. It covers your duties and rights on site, raising a concern, stopping work when there's a serious and immediate risk, and your health and safety representative.",
+          "youtube_url": "",
+          "duration": "PT2M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-006.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-007",
+          "title": "What Is a PCBU? Why It's Probably You",
+          "description": "A plain-English explainer for Australian building sites. It covers what a PCBU is in plain English, how Victoria frames the same duties, what 'reasonably practicable' means and why shared sites mean shared duties.",
+          "youtube_url": "",
+          "duration": "PT3M20S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-007.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-008",
+          "title": "Safety Paperwork: 5 Signs It's Just for Show",
+          "description": "A plain-English explainer for Australian building sites. It covers five signs a site safety system is just paperwork, and what a working system looks like on the day.",
+          "youtube_url": "",
+          "duration": "PT2M54S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-008.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-009",
+          "title": "Subbies: What Your Builder Will Ask For Before You Start",
+          "description": "A plain-English explainer for Australian building sites. It covers what builders commonly ask subcontractors for before they start: insurances, licences and tickets, a job-specific SWMS, checked gear and inductions.",
+          "youtube_url": "",
+          "duration": "PT3M3S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-009.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-010",
+          "title": "Near Misses: The Free Warning You Keep Ignoring",
+          "description": "A plain-English explainer for Australian building sites. It covers why near misses matter, making it safe, reporting it the same day, thanking the reporter and fixing the cause.",
+          "youtube_url": "",
+          "duration": "PT2M52S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-010.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-011",
+          "title": "Better Toolbox Talks: Don't Put Everyone to Sleep",
+          "description": "A plain-English explainer for Australian building sites. It covers how to run a toolbox talk the crew actually listens to: one topic, show it at the real spot, ask don't lecture, keep it short and close the loop.",
+          "youtube_url": "",
+          "duration": "PT2M48S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-011.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-012",
+          "title": "Working Alone: What Could Possibly Go Wrong?",
+          "description": "A plain-English explainer for Australian building sites. It covers the real risk of working alone, which jobs should never be solo, check-ins, staying reachable and planning for the worst day.",
+          "youtube_url": "",
+          "duration": "PT2M45S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-012.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-013",
+          "title": "Hierarchy of Controls: Why PPE Is the Last Resort",
+          "description": "A plain-English explainer for Australian building sites. It covers the hierarchy of controls with site examples, from eliminating the hazard through to PPE as the last resort.",
+          "youtube_url": "",
+          "duration": "PT3M0S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-013.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-014",
+          "title": "What a Good SWMS Looks Like: Site Safety Explained",
+          "description": "A plain-English explainer for Australian building sites. It covers what a good SWMS looks like: matched to the real job, step by step, real controls, explained and signed, and reviewed when the work changes.",
+          "youtube_url": "",
+          "duration": "PT2M53S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-014.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-015",
+          "title": "The Principal Contractor: Who's Actually in Charge",
+          "description": "A plain-English explainer for Australian building sites. It covers what the principal contractor does on a shared site, from site rules to coordinating trades and planning risky work, and the part you still own.",
+          "youtube_url": "",
+          "duration": "PT2M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-015.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-016",
+          "title": "Apprentices and New Starters: Looking After the Green Hats",
+          "description": "A plain-English explainer for Australian building sites. It covers looking after apprentices and new starters: proper inductions, pairing them up, show-watch-let go, no dumb questions and no initiations.",
+          "youtube_url": "",
+          "duration": "PT2M45S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-016.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-017",
+          "title": "Health Monitoring: Silica, Noise and What Gets Checked",
+          "description": "A plain-English explainer for Australian building sites. It covers what health monitoring is, when it applies for hazards like silica and noise, who organises it and what your results mean.",
+          "youtube_url": "",
+          "duration": "PT2M50S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-017.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-018",
+          "title": "Visitors and Deliveries: Keeping Outsiders Safe on Site",
+          "description": "A plain-English explainer for Australian building sites. It covers keeping visitors, delivery drivers and the public safe: controlling the gate, escorting or inducting, the right gear, planned deliveries and public protection.",
+          "youtube_url": "",
+          "duration": "PT2M43S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-018.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-019",
+          "title": "Speaking Up About Safety: Without Starting a Fight",
+          "description": "A plain-English explainer for Australian building sites. It covers how to raise a safety issue without starting a fight: stopping urgent risks first, focusing on the job not the person, bringing a fix and taking it up the line.",
+          "youtube_url": "",
+          "duration": "PT2M40S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-019.jpg"
+        },
+        {
+          "code": "SG-E-SAF-FEA-GEN-020",
+          "title": "Plant Pre-Start Checks: The Five-Minute Walk Around",
+          "description": "A plain-English explainer for Australian building sites. It covers the five-minute plant pre-start walk around: fluids and hoses, safety gear, attachments locked and parking up faulty plant.",
+          "youtube_url": "",
+          "duration": "PT2M51S",
+          "poster": "/assets/video/thumbs/sg-e-saf-fea-gen-020.jpg"
+        }
+      ]
+    },
+    {
+      "title": "How-tos",
+      "slug": "how-tos",
+      "intro": "Short walk-throughs of the documents and the systems behind them.",
+      "videos": [
+        {
+          "code": "SG-E-SAF-HOW-GEN-053",
+          "title": "How to Use a Fitness for Work Declaration",
+          "description": "A step-by-step guide on how to fill in the Fitness for Work Declaration, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M8S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-053.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-055",
+          "title": "How to Use a Hot Works Permit",
+          "description": "A step-by-step guide on how to fill in the Hot Works Permit, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M5S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-055.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-056",
+          "title": "How to Use a Confined Space Permit",
+          "description": "A step-by-step guide on how to fill in the Confined Space Permit, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M10S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-056.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-ENV-HOW-GEN-252",
+          "title": "How to Use a Spill Report and Response Record",
+          "description": "A step-by-step guide on how to fill in the Spill Report and Response Record, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M11S",
+          "poster": "/assets/video/thumbs/sg-e-env-how-gen-252.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-254",
+          "title": "How to Use a Pre-Task Risk Assessment (JSEA)",
+          "description": "A step-by-step guide on how to fill in the Pre-Task Risk Assessment (JSEA), section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M9S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-254.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-258",
+          "title": "How to Use an Excavation and Services Permit",
+          "description": "A step-by-step guide on how to fill in the Excavation and Services Permit, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M9S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-258.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-259",
+          "title": "How to Use a Work at Heights Permit",
+          "description": "A step-by-step guide on how to fill in the Work at Heights Permit, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M1S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-259.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-262",
+          "title": "How to Use a Silica Hazard Control Statement",
+          "description": "A step-by-step guide on how to fill in the Silica Hazard Control Statement, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M11S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-262.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-264",
+          "title": "How to Use an Asbestos Discovery Report",
+          "description": "A step-by-step guide on how to fill in the Asbestos Discovery Report, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M11S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-264.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-265",
+          "title": "How to Use a Site Establishment Checklist",
+          "description": "A step-by-step guide on how to fill in the Site Establishment Checklist, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M11S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-265.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-266",
+          "title": "How to Use a Daily Pre-Start Record",
+          "description": "A step-by-step guide on how to fill in the Daily Pre-Start Record, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M12S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-266.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-GEN-270",
+          "title": "How to Use the HRCW SWMS Review Record",
+          "description": "A step-by-step guide on how to fill in the HRCW SWMS Review Record, section by section, and the common mistakes to avoid.",
+          "youtube_url": "",
+          "duration": "PT3M8S",
+          "poster": "/assets/video/thumbs/sg-e-saf-how-gen-270.jpg",
+          "modules": [
+            "forms"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-HOW-MAS-001",
+          "title": "How to Read, Sign and Use a SWMS (Bricklaying and Masonry Worked Example)",
+          "description": "A worked example of reading, signing and using a Safe Work Method Statement, using a bricklaying and masonry SWMS: what each part is for, how the controls follow the hierarchy, and what to check before work starts.",
+          "youtube_url": "",
+          "duration": "PT3M13S",
+          "modules": [
+            "forms"
+          ]
+        }
+      ]
     }
   ]
 }

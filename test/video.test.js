@@ -72,6 +72,8 @@ test("an incomplete or unsafe entry is reported and not shown", async () => {
     [{ ...FILE, file: "https://cdn.example/intro.mp4" }, /file must be/],
     [{ ...FILE, poster: "" }, /poster is required/],
     [{ ...YT, poster: "https://elsewhere.example/p.jpg" }, /poster must be/],
+    [{ ...YT, poster: "/assets/video/other/p.jpg" }, /poster must be/],
+    [{ ...YT, poster: "/assets/video/thumbs/../p.jpg" }, /poster must be/],
     [{ ...YT, title: "" }, /title is required/],
     [{ ...YT, upload_date: "soon" }, /upload_date/],
     [{ ...YT, duration: "2 minutes" }, /duration/],
@@ -102,4 +104,23 @@ test("titles are escaped", async () => {
   const html = introVideo(video);
   assert.ok(!html.includes("<b>"));
   assert.match(html, /A &quot;quote&quot; &lt;b&gt;/);
+});
+
+test("posters: /assets/video/ and the Education thumbnails in /assets/video/thumbs/", async () => {
+  for (const poster of ["/assets/video/intro.jpg", "/assets/video/thumbs/sg-e-saf-tbt-gen-012.jpg"]) {
+    const { video, problems } = await loadVideo(await fixture({ ...YT, poster }));
+    assert.deepEqual(problems, [], poster);
+    assert.match(introVideo(video), new RegExp(`<img src="${poster.replace(/[.]/g, "\\.")}"`));
+  }
+});
+
+test("checkVideo { waiting }: no provider or upload_date needed yet; what is filled in is still checked", async () => {
+  const { checkVideo } = await import("../scripts/lib/video.mjs");
+  const W = { title: "Scaffold tags", description: "A toolbox talk." };
+  assert.deepEqual(checkVideo(W, { waiting: true }), []);
+  assert.ok(checkVideo(W).some((m) => /provider must be/.test(m)));
+  assert.ok(checkVideo(W).some((m) => /upload_date/.test(m)));
+  assert.ok(checkVideo({ ...W, upload_date: "soon" }, { waiting: true }).some((m) => /upload_date/.test(m)));
+  assert.ok(checkVideo({ ...W, duration: "2 min" }, { waiting: true }).some((m) => /duration/.test(m)));
+  assert.ok(checkVideo({ ...W, title: "" }, { waiting: true }).some((m) => /title/.test(m)));
 });

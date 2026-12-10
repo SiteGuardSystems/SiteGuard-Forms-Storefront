@@ -3,26 +3,43 @@
 // data/education.json, identical).
 //
 //   /education/          the series as tabs, and the latest videos
-//   /education/<series>/ one series: About SiteGuard, How-tos, Toolbox talks,
-//                        Inductions (data/education.json "groups")
+//   /education/<series>/ one series: About SiteGuard, Inductions, Toolbox
+//                        talks, Features, How-tos (data/education.json "groups",
+//                        in that order)
 //
 // Every series has its tab and page from the start; one with no videos yet
-// says so and points to the YouTube channel. Adding a video is pasting its
-// YouTube link (youtube_url) with a title, description and the date it was
-// published. Under each video: Watch on YouTube, Copy link (for a toolbox
-// talk or an induction) and, when download_url is set, Download.
+// says so and points to the YouTube channel. Every full-length video in the
+// content register has an entry (its "code", title, description, duration
+// and thumbnail as "poster"). An entry with no youtube_url and no file is
+// "waiting": checked, but hidden, left out of the counts and the JSON-LD.
+// Publishing one is pasting its YouTube link (youtube_url) and the date it
+// went up (upload_date). Under each video: Watch on YouTube, Copy link (for a
+// toolbox talk or an induction) and, when download_url is set, Download.
 //
 // Optional "modules" on a video (e.g. ["audit", "safety"]) tags it to product
 // module pages; relatedVideos() gives those pages a "Related videos" band.
 // Each site decides which module slugs it has; unknown tags are ignored.
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { esc } from "./md.mjs";
 import { checkVideo, normalizeVideo, videoPlayer, videoJsonLd, videoCsp } from "./video.mjs";
 
 const CHANNEL_RE = /^https:\/\/(www\.)?youtube\.com\/(channel\/UC[A-Za-z0-9_-]{22}|@[A-Za-z0-9._-]{3,30})\/?$/;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,40}$/;
+const CODE_RE = /^SG-E-[A-Z]{3}-[A-Z]{3}-[A-Z]{2,5}-\d{3}$/;
 export const seriesPath = (slug) => `/education/${slug}/`;
+
+/** Not on YouTube yet (no youtube_url, youtube_id or file): kept, but not shown. */
+export const isWaiting = (v) => !v?.youtube_url && !v?.youtube_id && !v?.file;
+
+// A poster path is served from assets/ (siteguard-website) or public/assets/
+// (the storefront); either copy counts.
+async function posterExists(root, poster) {
+  for (const base of [root, path.join(root, "public")]) {
+    try { await access(path.join(base, ...poster.split("/").filter(Boolean))); return true; } catch { /* next */ }
+  }
+  return false;
+}
 
 export async function loadEducation(root) {
   const problems = [];
@@ -35,6 +52,7 @@ export async function loadEducation(root) {
   if (!d.channel_name) problems.push("education.json: channel_name is required");
   const groups = [];
   const slugs = new Set();
+  const codes = new Set();
   for (const [gi, g] of (d.groups ?? []).entries()) {
     const where = `education.json ${g.title ?? `series #${gi + 1}`}`;
     if (!g.title) problems.push(`${where}: title is required`);
@@ -42,16 +60,34 @@ export async function loadEducation(root) {
     if (slugs.has(g.slug)) problems.push(`${where}: duplicate slug`);
     slugs.add(g.slug);
     const videos = [];
+    const waiting = [];
     for (const [vi, raw] of (g.videos ?? []).entries()) {
       const v = normalizeVideo(raw);
-      const p = checkVideo(v);
+      const wait = isWaiting(v);
+      const p = checkVideo(v, { waiting: wait });
       if (v.modules !== undefined && (!Array.isArray(v.modules) || v.modules.some((m) => !SLUG_RE.test(String(m))))) p.push("modules must be a list of module slugs (lower-case letters, digits and dashes)");
-      for (const m of p) problems.push(`${where} video #${vi + 1}${raw?.title ? ` (${raw.title})` : ""}: ${m}`);
-      if (!p.length) videos.push(v);
+      if (v.code !== undefined && !CODE_RE.test(String(v.code))) p.push("code must be the register code, e.g. SG-E-SAF-TBT-GEN-012");
+      else if (v.code !== undefined && codes.has(v.code)) p.push(`code ${v.code} is listed twice`);
+      if (v.code) codes.add(v.code);
+      if (v.poster && !p.some((m) => /^poster/.test(m)) && !(await posterExists(root, v.poster))) p.push(`poster file ${v.poster} is missing`);
+      for (const m of p) problems.push(`${where} video #${vi + 1}${raw?.code ? ` ${raw.code}` : ""}${raw?.title ? ` (${raw.title})` : ""}: ${m}`);
+      if (!p.length) (wait ? waiting : videos).push(v);
     }
-    groups.push({ ...g, videos });
+    groups.push({ ...g, videos, waiting });
   }
   return { edu: { ...d, groups }, problems };
+}
+
+/** { live, waiting } video counts, over every series. */
+export function educationCounts(edu) {
+  const gs = edu?.groups ?? [];
+  return { live: gs.reduce((n, g) => n + g.videos.length, 0), waiting: gs.reduce((n, g) => n + (g.waiting?.length ?? 0), 0) };
+}
+
+/** The build's one-line summary: "Education: N live, M waiting". */
+export function educationSummary(edu) {
+  const c = educationCounts(edu);
+  return `Education: ${c.live} live, ${c.waiting} waiting`;
 }
 
 /** CSP sources for every video on the pages (YouTube ones need the player). */
