@@ -26,7 +26,7 @@ import { esc, frontMatter, render, plain, PLACEHOLDER_RE } from "./lib/md.mjs";
 import { loadTrust, partnerStrip, reviewBadge, partnersBody } from "./lib/trust.mjs";
 import { loadVideo, introVideo, videoJsonLd } from "./lib/video.mjs";
 import { loadPlanning, planningIndexBody, planningStateBody, inspectionsIndexBody, inspectionGroupBody, inspectionGroups, groupPath, icsFor, STATES, STATE_NAMES, statePath } from "./lib/planning.mjs";
-import { loadEducation, educationBody, seriesBody, seriesPath, educationJsonLd } from "./lib/education.mjs";
+import { loadEducation, educationBody, seriesBody, seriesPath, educationJsonLd, educationSummary } from "./lib/education.mjs";
 import { loadPinned, checkCatalogue, rev2 } from "./lib/dcr.mjs";
 import { loadProductVideos, productVideo } from "./lib/product-videos.mjs";
 import { loadPackVideos, packVideosSection, packVideosJsonLd } from "./lib/pack-videos.mjs";
@@ -704,6 +704,7 @@ ${indexable.map((p) => `  <url><loc>${ORIGIN}${p.url}</loc></url>`).join("\n")}
   }, null, 1));
 
   console.log(`Built ${pages.length} pages into dist/${cat.preview ? " (PREVIEW catalogue)" : ""}`);
+  if (EDU) console.log(`  ${educationSummary(EDU)}`);
   const blocking = problems.filter((p) => PRODUCTION || !/open item/.test(p) && !/PREVIEW/.test(p));
   for (const p of problems) console.log(`  ${blocking.includes(p) ? "ERROR" : "note "}: ${p}`);
   if (DCR_PIN) console.log(`  DCR Rev${rev2(DCR_PIN.revision)} public extract verified (sha256 ${DCR_PIN.public_sha256}; from dcr.json ${DCR_PIN.sha256})`);
