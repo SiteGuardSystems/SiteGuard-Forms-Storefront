@@ -133,6 +133,23 @@ test("beta (data/site-mode.json): banner on every page, no indexing, nothing buy
   assert.equal((await readFile(path.join(DIST, "robots.txt"), "utf8")).trim(), "User-agent: *\nDisallow: /");
 });
 
+// L4 (go-live, 14 Dec 2026): the other side of the beta test above. With beta
+// off the pages carry no beta banner or noindex and the buttons are built live;
+// whether a buyer can order is then FORMS' S1 sales_open, asked at run time
+// (/api/switches, /api/checkout), never baked into the build.
+test("beta off (data/site-mode.json): no banner, indexable, buttons built live", async () => {
+  const mode = JSON.parse(await readFile(path.join(ROOT, "data/site-mode.json"), "utf8"));
+  if (mode.beta !== false || cat.preview) return;
+  for (const { f, html } of pages) {
+    assert.doesNotMatch(html, /data-beta="1"/, f);
+    assert.doesNotMatch(html, /SiteGuard FORMS is in beta/, f);
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex/, f);
+  }
+  const robots = await readFile(path.join(DIST, "robots.txt"), "utf8");
+  assert.match(robots, /Sitemap:/);
+  assert.doesNotMatch(robots, /^Disallow: \/$/m);
+});
+
 test("partners page: a partner enquiry form posting to /api/lead, and the referral rules", () => {
   const p = pages.find((x) => x.f === "partners/index.html");
   assert.ok(p, "partners/index.html");

@@ -174,6 +174,39 @@ try {
     await new Promise((r) => betaServer.close(r));
   }
 
+  // L4 (go-live, 14 Dec 2026): beta off but FORMS S1 sales_open off, or FORMS
+  // can't be asked. The open build must still fail closed: no Add to cart, the
+  // "Tell me when this pack opens" button instead, /api/switches says
+  // checkout_open false, and /api/checkout refuses before Stripe.
+  for (const [label, switches] of [
+    ["S1 sales_open off", async () => ({ ...(await OPEN()), sales_open: false })],
+    ["FORMS unreachable", async () => { throw new Error("FORMS unreachable"); }],
+  ]) {
+    const shutApp = createApp({ catalogPath: catPath, varDir: path.join(dir, "var-s1-off"), publicDir: dist, stripe, stripeTestMode: true,
+      publicOrigin: "http://127.0.0.1", mailer: { configured: false }, leadAllowedOrigins: [], beta: false, switches });
+    const shutServer = shutApp.listen(0);
+    await new Promise((r) => shutServer.once("listening", r));
+    const shutBase = `http://127.0.0.1:${shutServer.address().port}`;
+    try {
+      const sp = await browser.newPage();
+      sp.on("pageerror", (e) => errors.push(e.message));
+      await sp.goto(`${shutBase}/trade-packs/carpentry/`);
+      assert.equal(await sp.locator(".beta-bar").count(), 0, `${label}: no beta banner with beta off`);
+      await sp.locator('[data-pack-interest="subcontractor:CARP:domestic"]').waitFor();
+      assert.ok(!(await sp.locator('[data-add-pack="subcontractor:CARP:domestic"]').isVisible()), `${label}: Add to cart is hidden`);
+      const sw = await sp.evaluate(async () => (await fetch("/api/switches")).json());
+      assert.equal(sw.checkout_open, false, `${label}: checkout_open false`);
+      const before = calls.length;
+      const res = await sp.evaluate(async () => (await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cart: [{ packageId: "subcontractor:CARP:domestic" }], acceptedTerms: true }) })).status);
+      assert.equal(res, 503, `${label}: checkout refused`);
+      assert.equal(calls.length, before, `${label}: never reaches Stripe`);
+      await sp.close();
+    } finally {
+      await new Promise((r) => shutServer.close(r));
+    }
+  }
+
   assert.deepEqual(errors, [], "browser console errors");
   console.log("e2e: all checks passed");
 } finally {
