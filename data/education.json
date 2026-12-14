@@ -725,6 +725,28 @@
           "modules": [
             "safety"
           ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-053",
+          "title": "Knife Safety",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers the knives that are banned on most big sites, the right tool to use instead, when a self-retracting safety knife is allowed, and how to cut the safe way.",
+          "youtube_url": "",
+          "duration": "PT2M5S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-053.jpg",
+          "modules": [
+            "safety"
+          ]
+        },
+        {
+          "code": "SG-E-SAF-TBT-GEN-054",
+          "title": "Gloves: Fit for Purpose",
+          "description": "A short toolbox talk you can play at your pre-start or weekly toolbox meeting. It covers matching the glove to the hazard, reading the EN 388 label, picking the right glove for the task, fit and condition, and why gloves stay away from rotating plant.",
+          "youtube_url": "",
+          "duration": "PT2M32S",
+          "poster": "/assets/video/thumbs/sg-e-saf-tbt-gen-054.jpg",
+          "modules": [
+            "safety"
+          ]
         }
       ]
     },
